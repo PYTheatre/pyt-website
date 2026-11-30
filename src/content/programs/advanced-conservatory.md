@@ -1,10 +1,6 @@
 ---
-name: Studio Classes
-program_type: Class
 age_range: Ages 5-12
 season: Year-round
-registration_url: ""
-eyebrow: ""
 description: >-
   Whether you want to work on your audition skills and technique, perform in a
   play, explore the world of improvisation, learn magic skills, or sing and
@@ -12,9 +8,13 @@ description: >-
 
 
   Classes are open for ages 5-12. Fall classes are underway, but check back in November for information about Winter/Spring classes that will start in January. 
+tuition: "Winter 2026: $275-325"
+registration_url: https://campscui.active.com/orgs/PeninsulaYouthTheatre?orglink=camps-registration&mc_cid=19d5fbcfe7&mc_eid=d02e355d90&e4q=50bdb603-9e57-4ea1-8e0e-e0f4bfa8fdc6&e4p=45a9d349-9b96-48bc-a9ab-c39b3695e441&e4ts=1796081369&e4c=active&e4e=snlvcmpscui00001load&e4rt=Safetynet&e4h=dddbaf7bb9808ca7e147f5cb6ea2d45d#/selectSessions/3909642
+eyebrow: ""
+name: Studio Classes
+program_type: Class
 schedule: ""
-tuition: "Fall 2026: $385-420"
-registration_status: Closed
-registration_note: Fall Registration Closed
+registration_status: Open
+registration_note: ""
 scholarships_available: false
 ---
