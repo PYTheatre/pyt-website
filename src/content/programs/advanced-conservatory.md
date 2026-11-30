@@ -1,5 +1,5 @@
 ---
-age_range: Ages 5-12
+age_range: Ages 5-15
 season: Year-round
 description: >-
   Join our weekly classes where our performers can work on their skills in a
