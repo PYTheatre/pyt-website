@@ -1,7 +1,7 @@
 {
   "goal_amount": 200000,
-  "raised_amount": 187000,
-  "donor_count": 139,
+  "raised_amount": 200000,
+  "donor_count": 189,
   "campaign_label": "2026 Annual Campaign",
   "stat_raised": "{raised} raised of this year's {goal} goal",
   "stat_donors": "{donors} donors",
