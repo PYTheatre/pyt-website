@@ -24,4 +24,8 @@ resources:
     url: https://drive.google.com/file/d/1pfAsGwVUwof6Uhmo3wzyeWE6aa_ruMJy/view?usp=sharing
   - label: Side L - What's Wrong Finale
     url: https://drive.google.com/file/d/1LOZM9mqDlzawu1hlxyQTPler9Oj0JOcd/view?usp=sharing
+  - url: https://drive.google.com/file/d/1Ebk-5BPCbJVFjd8FY6p1Y1hlOEc7Zuwa/view?usp=sharing
+    label: Fit as a Fiddle Audition Cut Part 1 & 2 track
+  - label: Moses Supposes Audition Cut Part 1 & 2 track
+    url: https://drive.google.com/file/d/1Ebk-5BPCbJVFjd8FY6p1Y1hlOEc7Zuwa/view?usp=sharing
 ---
