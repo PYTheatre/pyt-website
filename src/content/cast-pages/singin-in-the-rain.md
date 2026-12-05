@@ -1,5 +1,5 @@
 ---
-show_title: Callback Sides
+show_title: Callbacks
 password: goodmorning
 intro: >-
   You do not need to memorize but should have familiarity with the material. Be
