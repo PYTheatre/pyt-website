@@ -165,6 +165,13 @@ const castPages = defineCollection({
     intro: z.string().optional(),
     cast_list_sheet_url: z.string().optional(),
     rehearsal_sheet_url: z.string().optional(),
+    // Editable headings and notes (added 2026-12-04). Without these the
+    // schema strips the values and the page falls back to the old wording.
+    gate_lede: z.string().optional(),
+    cast_list_heading: z.string().optional(),
+    rehearsal_heading: z.string().optional(),
+    resources_heading: z.string().optional(),
+    resources_note: z.string().optional(),
     // Repeatable list of resource links (Google Drive folders etc.).
     // Tolerant by design: missing/empty is fine. Item fields are optional at
     // the schema level so one incomplete entry doesn't discard the whole list;
