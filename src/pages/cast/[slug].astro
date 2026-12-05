@@ -40,6 +40,7 @@
 */
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
+import { renderMarkdown } from "../../lib/markdown";
 
 export async function getStaticPaths() {
   const pages = await getCollection("castPages");
@@ -83,9 +84,17 @@ const resources = (data.resources || []).filter(
   (r) => r && r.label && r.url
 );
 
-// Split optional intro/body into paragraphs at blank lines.
-const introParas = (data.intro || "").split("\n\n").filter((p) => p.trim().length > 0);
-const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length > 0);
+// Intro and notes are Markdown (links, bold, italic) from the CMS. Headings
+// and the resources note are editable too. A key missing from an older
+// entry falls back to the original wording; a field left BLANK in the CMS
+// hides that text.
+const introHtml = renderMarkdown(data.intro);
+const bodyHtml = renderMarkdown(data.body);
+const gateLede = data.gate_lede ?? "This page is for the cast and their families. Please enter the password shared with you.";
+const resourcesHeading = data.resources_heading ?? "Rehearsal resources";
+const resourcesNote = data.resources_note ?? "Materials for the cast — opens in a new tab. You may need to be signed in to the right Google account to view some of these.";
+const castListHeading = data.cast_list_heading ?? "Cast list";
+const rehearsalHeading = data.rehearsal_heading ?? "Rehearsal schedule";
 ---
 
 <BaseLayout
@@ -96,7 +105,7 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
   <section class="gate" id="cast-gate">
     <div class="container gate-inner">
       <h1>{data.show_title}</h1>
-      <p class="gate-lede">This page is for the cast and their families. Please enter the password shared with you.</p>
+      {gateLede && <p class="gate-lede">{gateLede}</p>}
 
       <form class="gate-form" id="gate-form" autocomplete="off">
         <label for="gate-input" class="sr-only">Password</label>
@@ -112,11 +121,7 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
     <section class="section cast-head">
       <div class="container">
         <h1>{data.show_title}</h1>
-        {introParas.length > 0 && (
-          <div class="cast-intro">
-            {introParas.map((p) => <p>{p}</p>)}
-          </div>
-        )}
+        {introHtml && <div class="cast-intro rich" set:html={introHtml} />}
       </div>
     </section>
 
@@ -125,8 +130,8 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
     {resources.length > 0 && (
       <section class="section sheet-section">
         <div class="container">
-          <h2 class="section-head">Rehearsal resources</h2>
-          <p class="sheet-note">Materials for the cast — opens in a new tab. You may need to be signed in to the right Google account to view some of these.</p>
+          {resourcesHeading && <h2 class="section-head">{resourcesHeading}</h2>}
+          {resourcesNote && <p class="sheet-note">{resourcesNote}</p>}
           <div class="resource-buttons">
             {resources.map((r) => (
               <a href={r.url} class="btn btn-outline" target="_blank" rel="noopener">{r.label}</a>
@@ -139,7 +144,7 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
     {castListLink && (
       <section class="section sheet-section">
         <div class="container">
-          <h2 class="section-head">Cast list</h2>
+          {castListHeading && <h2 class="section-head">{castListHeading}</h2>}
           {castListIsPublished ? (
             <p class="sheet-note">This list is updated as casting changes — check back for the latest.</p>
           ) : (
@@ -162,7 +167,7 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
     {rehearsalEmbed && (
       <section class="section sheet-section">
         <div class="container">
-          <h2 class="section-head">Rehearsal schedule</h2>
+          {rehearsalHeading && <h2 class="section-head">{rehearsalHeading}</h2>}
           <p class="sheet-note">This schedule is updated through the run — check back for the latest.</p>
         </div>
         <div class="sheet-wide">
@@ -173,11 +178,9 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
       </section>
     )}
 
-    {bodyParas.length > 0 && (
+    {bodyHtml && (
       <section class="section cast-body-section">
-        <div class="container cast-body">
-          {bodyParas.map((p) => <p>{p}</p>)}
-        </div>
+        <div class="container cast-body rich" set:html={bodyHtml} />
       </section>
     )}
   </div>
@@ -285,11 +288,23 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
     margin-block: 0.5rem var(--space-md);
   }
 
-  .cast-intro p {
-    font-size: 1.05rem;
+  /* Intro and notes come from Markdown, so their paragraphs and links are
+     not scoped by Astro: :global() keeps these rules applying to them. */
+  .rich :global(p) {
+    font-size: 1rem;
     line-height: 1.7;
     margin-bottom: var(--space-sm);
     max-width: 64ch;
+  }
+
+  .cast-intro.rich :global(p) {
+    font-size: 1.05rem;
+  }
+
+  .rich :global(a) {
+    color: var(--accent-deep);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* .sheet-section takes the standard .section padding (VERTICAL
@@ -358,13 +373,6 @@ const bodyParas = (data.body || "").split("\n\n").filter((p) => p.trim().length 
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-  }
-
-  .cast-body p {
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-bottom: var(--space-sm);
-    max-width: 64ch;
   }
 
   @media (min-width: 720px) {
