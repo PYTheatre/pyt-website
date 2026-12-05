@@ -290,11 +290,12 @@ const rehearsalHeading = data.rehearsal_heading ?? "Rehearsal schedule";
 
   /* Intro and notes come from Markdown, so their paragraphs and links are
      not scoped by Astro: :global() keeps these rules applying to them. */
+  /* Body copy runs the full width of the page, so it lines up with the
+     resource buttons below it. (It used to stop at 64 characters.) */
   .rich :global(p) {
     font-size: 1rem;
     line-height: 1.7;
     margin-bottom: var(--space-sm);
-    max-width: 64ch;
   }
 
   .cast-intro.rich :global(p) {
