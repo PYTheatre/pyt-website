@@ -15,6 +15,7 @@ intro: >-
 
   Also, please note for any callbacks where you are asked to read or sing the part of LINA LAMONTE: An important plot point in the show is that Lina has a grating voice. While we don’t want you to copy the original actress, we recommend watching this clip from the original movie to get an idea of the type of thing we are looking for: https://www.youtube.com/watch?v=YZwZO40r4X0
 resources_heading: Callback Sides
+resources_note: ""
 resources:
   - label: Monday Group A
     url: https://drive.google.com/file/d/14GK7BPHOgm6FHqmNvStjT3QesHMWxSeK/view?usp=sharing
