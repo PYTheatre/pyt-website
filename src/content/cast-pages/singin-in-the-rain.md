@@ -1,8 +1,21 @@
 ---
 show_title: Singin' In The Rain
 password: goodmorning
-intro: Actors may be called by GROUP or by CHARACTER NAME. All actors are part
-  of a group and have specific roles in that group.
+intro: >-
+  You do not need to memorize but should have familiarity with the material. Be
+  prepared to read/sing any role in a given callback. Let us know if you are
+  being asked to sing something that is uncomfortable in your vocal range.
+
+
+  Please arrive in comfortable clothes you can move in, and bring a bottle of water with your name  on it as well as your jazz and/or tap shoes if you have them. If you don’t have dance shoes, wear sneakers or  some other sturdy, closed-toe, flexible shoe you can dance in; please no open toed shoes, flip flops, Crocs or UGGs.
+
+
+  Due to time constraints, you may not be able to perform all of the callback material you prepare. Also be aware we are considering you for multiple roles for each callback. For example, you may read a scene with Dorothy and Oz, but we are considering all actors for all roles. Callbacks may run late; please be prepared to stay up to 30 minutes past your scheduled callback time.
+
+
+  Also, please note for any callbacks where you are asked to read or sing the part of LINA LAMONTE: An important plot point in the show is that Lina has a grating voice. While we don’t want you to copy the original actress, we recommend watching this clip from the original movie to get an idea of the type of thing we are looking for:
+
+  https://www.youtube.com/watch?v=YZwZO40r4X0Singing in rain diction coach
 resources:
   - label: Monday Group A
     url: https://drive.google.com/file/d/14GK7BPHOgm6FHqmNvStjT3QesHMWxSeK/view?usp=sharing
