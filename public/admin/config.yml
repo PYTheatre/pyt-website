@@ -242,20 +242,37 @@ collections:
     fields:
       - { name: "show_title", label: "Show title", widget: "string", hint: "Example: Matilda — Spring 2026" }
       - { name: "password", label: "Page password", widget: "string", hint: "The password you'll share with the cast. Keep it simple to share, but not obvious. NOTE: this is a light gate, not strong security — never put sensitive personal info on this page." }
-      - { name: "intro", label: "Intro text (optional)", widget: "text", required: false, hint: "Shown at the top, above the sheets. Use blank lines between paragraphs." }
+      - { name: "gate_lede", label: "Password page — message (optional)", widget: "text", required: false, default: "This page is for the cast and their families. Please enter the password shared with you.", hint: "The line shown above the password box. Leave blank to hide it." }
+      - { name: "intro", label: "Intro text (optional)", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], modes: ["rich_text", "raw"], minimal: true, required: false, hint: "Shown at the top, above the sheets. Use the link button to link words to a web address. Leave a blank line between paragraphs." }
+      - { name: "cast_list_heading", label: "Cast list — heading", widget: "string", required: false, default: "Cast list", hint: "The heading above the cast list. Leave blank to show no heading." }
       - { name: "cast_list_sheet_url", label: "Cast list — EMBEDDED Google Sheet (optional)", widget: "string", required: false, hint: "Shown on the page the same way as the rehearsal schedule. Use a 'Publish to web' link (File → Share → Publish to web). PYT agreed in Sept 2026 that the cast list may be public: anyone with the link can see it. PUBLISH ONLY THE CASTLIST TAB — never 'Entire document', because the producer workbook also has contact tabs — and keep phone numbers, emails and addresses off that tab. (An ordinary private sharing link also works, but then only signed-in people it is shared with can see it, with an 'Open in Google' button as a fallback.) Leave blank to hide the cast list." }
+      - { name: "rehearsal_heading", label: "Rehearsal schedule — heading", widget: "string", required: false, default: "Rehearsal schedule", hint: "The heading above the rehearsal schedule. Leave blank to show no heading." }
       - { name: "rehearsal_sheet_url", label: "Rehearsal schedule — EMBEDDED Google Sheet (optional)", widget: "string", required: false, hint: "Paste the share link for the rehearsal schedule. This IS embedded on the page, so it must use ROLE NAMES ONLY (e.g. 'Jack, Crutchie, Newsies') and must NOT contain any child's name (including in the notes column). This is the sheet you'll update through the run. Leave blank to hide it." }
+      - name: "resources_heading"
+        label: "Rehearsal resources — heading"
+        widget: "string"
+        required: false
+        default: "Rehearsal resources"
+        hint: "The heading above the resource buttons. Leave blank to show no heading."
+      - name: "resources_note"
+        label: "Rehearsal resources — note under the heading"
+        widget: "string"
+        required: false
+        default: "Materials for the cast — opens in a new tab. You may need to be signed in to the right Google account to view some of these."
+        hint: "Small line of text under the heading. Leave blank to hide it."
       - name: "resources"
         label: "Rehearsal resources (optional)"
         label_singular: "Resource link"
         widget: "list"
         required: false
+        allow_add: true
+        collapsed: false
         summary: "{{fields.label}}"
         hint: "Links to rehearsal materials — Google Drive folders for choreography videos, costume lists, music tracks, etc. Each one shows as a button on the page. NOTE: anyone with the page password can see these links, so share each Drive folder deliberately in Google — use 'anyone with the link can view' only for non-sensitive material, and restrict to cast accounts for anything identifying. Leave empty to hide this section."
         fields:
           - { name: "label", label: "Button label", widget: "string", hint: "What the button says. Example: Choreography videos" }
           - { name: "url", label: "Link (Google Drive folder or file)", widget: "string", hint: "Paste the Google Drive share link." }
-      - { name: "body", label: "Notes (optional)", widget: "text", required: false, hint: "Any extra notes for the cast — contacts, what to bring, parking, reminders. Shown below the sheets." }
+      - { name: "body", label: "Notes (optional)", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], modes: ["rich_text", "raw"], minimal: true, required: false, hint: "Any extra notes for the cast — contacts, what to bring, parking, reminders. Shown below the sheets. Use the link button to link words to a web address." }
  
   # ============================================================
   # SITE SETTINGS — single-record collections for site-wide values.
