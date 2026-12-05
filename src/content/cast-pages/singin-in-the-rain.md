@@ -1,5 +1,5 @@
 ---
-show_title: Singin' In The Rain
+show_title: Singin' In The Rain - Sides
 password: goodmorning
 intro: >-
   You do not need to memorize but should have familiarity with the material. Be
