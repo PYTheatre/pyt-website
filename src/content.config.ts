@@ -112,6 +112,11 @@ const programs = defineCollection({
     registration_status: z.enum(["Open", "Coming soon", "Closed"]).default("Open"),
     registration_note: z.string().optional(),
     scholarships_available: z.boolean().default(false),
+    /* Optional photo for the card (added 2026-12-07). */
+    photo: z.string().optional(),
+    photo_alt: z.string().optional(),
+    /* Button wording on the card (added 2026-12-07). Blank = 'Register on Active.com'. */
+    register_label: z.string().optional(),
   }),
 });
  
