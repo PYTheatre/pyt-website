@@ -20,5 +20,5 @@ tuition: "One day: $125 Week 1 (Dec 21–23, 3 days): $319 Week 2 (Dec 28–Jan 
 registration_status: Open
 registration_note: ""
 scholarships_available: false
-photo: /uploads/unnamed.png
+photo: /uploads/winter-camp.png
 ---
