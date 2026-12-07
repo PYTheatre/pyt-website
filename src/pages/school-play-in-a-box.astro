@@ -127,11 +127,10 @@ const showsList = ((page as any).shows_list || "")
      .container centres itself — so limiting ITS width used to push the
      whole column into the middle of the page while the title, photo and
      buttons stayed on the left edge. Now everything shares one edge. */
+  /* FULL-WIDTH LAYOUT (2026-12-07). Same width as every other page:
+     the intro, cards, inquiry box, show list and schools copy all run
+     the full container width. */
   .spib-narrow > * {
-    max-width: 70ch;
-  }
-
-  .spib-narrow > .spib-intro {
     max-width: none;
   }
 
