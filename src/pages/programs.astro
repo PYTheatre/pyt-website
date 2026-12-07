@@ -28,6 +28,22 @@ const seasons = [...new Set(programs.map((p) => p.data.season))];
 // sensible fallbacks so the card is never blank or headless.
 const contactHeading =
   ((pageContent as any).contact_heading || "").trim() || "Questions?";
+// WINTER STUDIO CLASSES (added 2026-12-07). Day groups and classes are
+// edited in the CMS under Classes & Camps Page (intro).
+const winterDays = ((pageContent as any).winter_days || []) as any[];
+const winterHeading =
+  ((pageContent as any).winter_heading || "").trim() || "Winter Studio Classes";
+const winterIntro = ((pageContent as any).winter_intro || "").trim();
+const winterRegisterUrl = ((pageContent as any).winter_register_url || "").trim();
+const winterRegisterLabel =
+  ((pageContent as any).winter_register_label || "").trim() || "Register on Active.com";
+const winterDetailsLabel =
+  ((pageContent as any).winter_details_label || "").trim() || "About this class";
+const scheduleLabel = ((pageContent as any).schedule_label || "").trim() || "Schedule";
+const tuitionLabel = ((pageContent as any).tuition_label || "").trim() || "Tuition";
+const cancellationContactNote =
+  ((pageContent as any).cancellation_contact_note || "").trim() ||
+  "Cancellation requests: please use the contact form below.";
 const contactIntro =
   ((pageContent as any).contact_intro || "").trim() ||
   "Including cancellation and transfer requests.";
@@ -116,10 +132,67 @@ const contactIntro =
               {/* Cancellation requests used to publish an email address
                   here (2026-08-20). They now go through the contact form
                   at the foot of this page. */}
-              <p>Cancellation requests: please use the contact form below.</p>
+              <p>{cancellationContactNote}</p>
             </details>
           )}
         </div>
+      </div>
+    </section>
+  )}
+
+  {winterDays.length > 0 && (
+    <section class="section winter-section">
+      <div class="container">
+        <div class="winter-head">
+          <h2 class="winter-heading">{winterHeading}</h2>
+          {winterIntro &&
+            winterIntro.split("\n\n").map((para: string) => (
+              <p class="winter-intro">{para}</p>
+            ))}
+        </div>
+
+        {winterDays.map((day: any) => (
+          <div class="winter-day">
+            <div class="winter-day-head">
+              <h3>{day.day}</h3>
+              {day.dates && <span class="winter-dates">{day.dates}</span>}
+            </div>
+            {day.no_class_note && <p class="winter-note">{day.no_class_note}</p>}
+            <ul class="winter-classes">
+              {(day.classes || []).map((cls: any) => (
+                <li class="winter-class">
+                  <div class="winter-row">
+                    <div>
+                      <p class="winter-name">{cls.name}</p>
+                      {cls.ages && <p class="winter-ages">{cls.ages}</p>}
+                    </div>
+                    {cls.time && <p class="winter-time">{cls.time}</p>}
+                    {cls.price && <p class="winter-price">{cls.price}</p>}
+                  </div>
+                  {cls.description && (
+                    <details class="winter-details">
+                      <summary>{winterDetailsLabel}</summary>
+                      <p>{cls.description}</p>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {winterRegisterUrl && (
+          <p class="winter-cta">
+            <a
+              href={winterRegisterUrl}
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener"
+            >
+              {winterRegisterLabel}
+            </a>
+          </p>
+        )}
       </div>
     </section>
   )}
@@ -143,14 +216,18 @@ const contactIntro =
           >
             <h2>{program.data.name}</h2>
 
-            <ul class="program-tags">
-              <li>{program.data.program_type}</li>
-              <li>{program.data.age_range}</li>
-              <li>{program.data.season}</li>
-              {program.data.scholarships_available && (
-                <li class="tag-scholarships">Scholarships available</li>
-              )}
-            </ul>
+            {program.data.photo && (
+              <img
+                class="program-photo"
+                src={program.data.photo}
+                alt={program.data.photo_alt || ""}
+                loading="lazy"
+              />
+            )}
+
+            {program.data.scholarships_available && (
+              <p class="program-note">Scholarships available</p>
+            )}
 
             <p class="program-description">{program.data.description}</p>
 
@@ -158,13 +235,13 @@ const contactIntro =
               <dl class="program-meta">
                 {program.data.schedule && (
                   <div>
-                    <dt>Schedule</dt>
+                    <dt>{scheduleLabel}</dt>
                     <dd>{program.data.schedule}</dd>
                   </div>
                 )}
                 {program.data.tuition && (
                   <div>
-                    <dt>Tuition</dt>
+                    <dt>{tuitionLabel}</dt>
                     <dd>{program.data.tuition}</dd>
                   </div>
                 )}
@@ -195,7 +272,7 @@ const contactIntro =
                   target="_blank"
                   rel="noopener"
                 >
-                  Register on Active.com
+                  {program.data.register_label?.trim() || "Register on Active.com"}
                 </a>
               ) : (
                 <span class="btn btn-outline btn-disabled" aria-disabled="true">
@@ -527,9 +604,56 @@ const contactIntro =
     }
   }
 
-  @media (min-width: 1024px) {
-    .program-list {
-      grid-template-columns: repeat(3, 1fr);
-    }
+</style>
+
+<style>
+  /* Winter Studio Classes (added 2026-12-07) */
+  .winter-section { padding-top: 0; }
+  .winter-heading { font-size: 1.75rem; margin: 0 0 var(--space-sm); }
+  .winter-intro { max-width: none; margin: 0 0 var(--space-sm); line-height: 1.7; }
+  .winter-day { margin: var(--space-lg) 0 0; }
+  .winter-day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-md);
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
   }
+  .winter-day-head h3 { font-size: 1.25rem; margin: 0; }
+  .winter-dates { color: var(--ink-muted); font-size: 0.95rem; text-align: right; }
+  .winter-note { color: var(--ink-muted); font-size: 0.9rem; margin: 6px 0 0; }
+  .winter-classes { list-style: none; margin: 0; padding: 0; }
+  .winter-class { border-bottom: 1px solid var(--line); padding: var(--space-sm) 0; }
+  .winter-row {
+    display: grid;
+    grid-template-columns: 1fr 150px 90px;
+    gap: var(--space-md);
+    align-items: start;
+  }
+  .winter-row p { margin: 0; }
+  .winter-name { font-weight: 700; font-size: 1.05rem; }
+  .winter-ages, .winter-time, .winter-price { font-size: 0.95rem; }
+  .winter-ages { color: var(--ink-muted); }
+  .winter-price { font-weight: 700; text-align: right; white-space: nowrap; }
+  .winter-time { white-space: nowrap; }
+  .winter-details { margin-top: 8px; }
+  .winter-details summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+  .winter-details p { margin: 8px 0 0; line-height: 1.6; }
+  .winter-cta { margin: var(--space-lg) 0 0; }
+  @media (max-width: 719px) {
+    .winter-row { grid-template-columns: 1fr; }
+    .winter-price { text-align: left; }
+  }
+
+  /* Camp card photo and plain-text note (replaces the tag capsules) */
+  .program-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin: 0 0 var(--space-sm);
+  }
+  .program-note { font-size: 0.9rem; color: var(--ink-muted); margin: 0 0 var(--space-sm); }
 </style>
