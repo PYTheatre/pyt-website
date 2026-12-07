@@ -1,5 +1,5 @@
 ---
-show_title: Callbacks
+show_title: Singin' in the Rain - Callbacks
 password: goodmorning
 intro: >-
   You do not need to memorize but should have familiarity with the material. Be
