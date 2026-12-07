@@ -114,8 +114,8 @@
       "style": "none",
       "children": [
         {
-          "label": "Classes & Camps",
-          "url": "/programs"
+          "label": "Studio Classes ",
+          "url": "https://pytnet.org/programs/#classes"
         },
         {
           "label": "PYT at your school",
@@ -132,6 +132,10 @@
         {
           "label": "Young Performers (5-7yo)",
           "url": "https://pytnet.org/young-performers/"
+        },
+        {
+          "label": "Camps",
+          "url": "https://pytnet.org/programs/#camps"
         }
       ]
     },
