@@ -12,5 +12,120 @@
   "title": "Classes & Camps",
   "lede": "From after-school classes, to one and two week-long school holiday camps, our programs build skills, confidence, and friendships. ",
   "summer_intro": "",
-  "summer_hours": ""
+  "summer_hours": "",
+  "winter_heading": "Winter Studio Classes",
+  "winter_intro": "Join our weekly classes, where our performers work on their skills in a relaxed, safe and supportive environment. Whether you’re looking to perform in a play, explore the world of improvisation, or sing and dance to your heart’s content, we’ve got the class for you!\n\nClasses meet once a week. Each day lists its own dates and any dates with no class.",
+  "winter_register_url": "https://go.active.com/?c=active&e=snlvcmpscui00001load&t=https%3a%2f%2fcampscui%2eactive%2ecom%2forgs%2fPeninsulaYouthTheatre%3forglink%3dcamps-registration",
+  "winter_register_label": "Register on Active.com",
+  "winter_details_label": "About this class",
+  "schedule_label": "Schedule",
+  "tuition_label": "Tuition",
+  "cancellation_contact_note": "Cancellation requests: please use the contact form below.",
+  "winter_days": [
+    {
+      "day": "Mondays",
+      "dates": "January 25th – March 29th",
+      "no_class_note": "No class on 2/15 and 3/8",
+      "classes": [
+        {
+          "name": "Musical Theatre FUNdamentals",
+          "ages": "Ages 9-12",
+          "time": "3:30 – 4:30pm",
+          "price": "$325",
+          "description": "In our Musical Theatre Focused session of Theatre FUNdamentals, aspiring musical theatre performers will work with their teacher to develop voice and dance skills while putting together a showcase of 3-4 musical theatre songs. Throughout the class, students will be challenged to communicate character, emotion, and storytelling within their vocals and choreography. Students will also have the opportunity to assist in choreographing for the showcase. On the final day of class, students will perform their musical theatre showcase for family and friends."
+        },
+        {
+          "name": "Studio Players",
+          "ages": "Ages 9-12",
+          "time": "4:45 – 5:45pm",
+          "price": "$325",
+          "description": "Aspiring performers will hone their performance skills, with a focus on creating strong and unique characters. Students will be challenged to express their character(s) through clear physicality, animated facial expressions, and varied vocal inflection. They will work together with their director to prepare a play that will perform on the final day of class."
+        }
+      ]
+    },
+    {
+      "day": "Tuesdays",
+      "dates": "January 26th – March 30th",
+      "no_class_note": "No class on 2/16 and 3/9",
+      "classes": [
+        {
+          "name": "Pint Size Players",
+          "ages": "Ages 6-8",
+          "time": "3:30 – 4:30pm",
+          "price": "$325",
+          "description": "Young performers will get to experience all of the things that go into putting on a real show! Students will work with their instructor to audition for and rehearse a short script. They’ll work on creating character through body and voice, and working in an ensemble as they prepare for their final performance on the last day of class."
+        },
+        {
+          "name": "Improv Fun and Games",
+          "ages": "Ages 6-8",
+          "time": "4:45 – 5:45pm",
+          "price": "$325",
+          "description": "Young performers will explore the basics of improvisation, character development, and how to use one’s imagination to create scenes onstage. With their instructor, performers will work on quick thinking, and making original characters come to life! On the final day of class, they’ll have a showcase for family and friends where they’ll be able to perform some of their favorite improv games."
+        }
+      ]
+    },
+    {
+      "day": "Wednesdays",
+      "dates": "January 27th – March 31st",
+      "no_class_note": "No class on 2/17 and 3/10",
+      "classes": [
+        {
+          "name": "Broadway Dreamers (Musical Theatre)",
+          "ages": "Ages 6-8",
+          "time": "3:45 – 4:45pm",
+          "price": "$325",
+          "description": "Young performers will learn to sell Broadway songs through voice, movement, and character, and have a lot of fun doing it! Performers will learn some basic musical theatre dance terminology and steps to continue developing their performance skills. Students will also be introduced to some basic vocal techniques. On the final day of class, they will perform their songs for family and friends."
+        },
+        {
+          "name": "Step in Time",
+          "ages": "Ages 8-15",
+          "time": "5:00 – 5:45pm",
+          "price": "$275",
+          "description": "Each week, students will learn an audition dance from a different musical and focus on a helpful skill such as learning steps quickly, being super expressive while dancing, or how to fake it til you make it! Students will also learn some basic musical theatre dance skills that are likely to show up in audition combinations and learn what choreographers are looking for at auditions. On the final day of class, a local choreographer will come and teach a few audition combos that will showcase the skills learned in class. There is no performance for this class."
+        }
+      ]
+    },
+    {
+      "day": "Thursdays",
+      "dates": "January 28th – April 1st",
+      "no_class_note": "No class on 2/18 and 3/11",
+      "classes": [
+        {
+          "name": "Theatre FUNdamentals (Acting and Improvisation Focused)",
+          "ages": "Ages 9-12",
+          "time": "3:30 – 4:30pm",
+          "price": "$315",
+          "description": "In our Acting and Improvisation-focused session of Theatre FUNdamentals, aspiring actors will work with their teacher to continue to develop their acting and improvisation skills while putting together a showcase of short scenes and improv games. Throughout the class, students will be challenged to communicate character, emotion, and storytelling through scripted and improvised scenes. On the final day of class, students will perform their scene showcase for family and friends."
+        },
+        {
+          "name": "Rewrite This Story",
+          "ages": "Ages 9-12",
+          "time": "4:45 – 5:45pm",
+          "price": "$325",
+          "description": "If you’ve ever read a fairytale or folktale and said, “Hm, I think this story would be better if…” then you’ll love this brand new class! In this class, with the assistance and guidance of their teacher, students will choose a well known fairytale or folktale to rewrite and perform. Students will learn basic story structure and character development while writing a shortened version of their chosen story, be cast in the show and get to work on making strong acting choices, vocal inflection, and communicating through physicality. On the final day of class, students will get to perform their rewritten fairytale/folklore for family and friends."
+        }
+      ]
+    },
+    {
+      "day": "Fridays",
+      "dates": "January 29th – April 2nd",
+      "no_class_note": "No class on 2/19 and 3/12",
+      "classes": [
+        {
+          "name": "Broadway Beginners",
+          "ages": "Ages 5-6",
+          "time": "3:45 – 4:30pm",
+          "price": "$275",
+          "description": "Budding performers will learn to sing and dance as they perform a fun and energetic musical theatre song! Students will learn how to isolate body movement and express character and emotion through physicality. On the final day of class, they will perform their song for family and friends."
+        },
+        {
+          "name": "Munchkin Players",
+          "ages": "Ages 5-6",
+          "time": "4:45 – 5:30pm",
+          "price": "$275",
+          "description": "Budding performers will let their imaginations fly in this class! Using pantomime, sounds, and games to practice relaxing in front of a group, students will work as a team to practice a short script. Students will learn the basics of performance techniques as well as some simple theatre terminology."
+        }
+      ]
+    }
+  ]
 }
