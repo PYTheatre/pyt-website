@@ -22,26 +22,44 @@
     <script src="https://unpkg.com/decap-cms@3.10.1/dist/decap-cms.js"></script>
 
     <!--
-      "View live page" link (added 2026-12-07)
-      ----------------------------------------
-      On an existing Pages entry, shows a button in the bottom-right corner
-      that opens that page on the public site in a new tab. The address is
-      worked out from the entry's file name the same way the website builds
-      it: emoji and punctuation removed, lower case. New (unsaved) pages get
-      no button. Nothing here changes what is saved.
+      "View live page" link (extended 2026-12-07)
+      -------------------------------------------
+      Shows a button in the bottom-right corner on every creatable entry:
+      Pages, Shows, Stories on Stage, Cast Pages, and Programs. The button
+      opens the public page in a new tab. Pages, Shows, Stories on Stage and
+      Cast Pages use the entry's file name (emoji and punctuation removed,
+      lower case). Programs have no page of their own, so the button opens
+      /programs/. New (unsaved) entries get no button. Nothing here changes
+      what is saved.
     -->
     <script>
       (function () {
         var SITE = "https://pytnet.org/";
         var LINK_ID = "pyt-live-link";
 
+        // Collection name -> public path prefix (entry slug is appended).
+        // A null prefix means the collection has one fixed public page.
+        var ROUTES = {
+          "pages": "",
+          "shows": "shows/",
+          "stories-on-stage": "stories-on-stage/",
+          "cast-pages": "cast/",
+          "programs": null
+        };
+        var FIXED_PATHS = { "programs": "programs/" };
+
         function liveUrlFromHash() {
-          var m = location.hash.match(/#\/collections\/pages\/entries\/(.+)$/);
+          var m = location.hash.match(/#\/collections\/([^\/]+)\/entries\/(.+)$/);
           if (!m) return null;
+          var collection = m[1];
+          if (!Object.prototype.hasOwnProperty.call(ROUTES, collection)) return null;
+          if (ROUTES[collection] === null) {
+            return SITE + FIXED_PATHS[collection];
+          }
           var slug;
-          try { slug = decodeURIComponent(m[1]); } catch (e) { return null; }
+          try { slug = decodeURIComponent(m[2]); } catch (e) { return null; }
           var clean = slug.toLowerCase().replace(/[^a-z0-9-]/g, "");
-          return clean ? SITE + clean + "/" : null;
+          return clean ? SITE + ROUTES[collection] + clean + "/" : null;
         }
 
         function update() {
