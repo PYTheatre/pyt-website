@@ -2,7 +2,7 @@
 title: "Your ticket down the Yellow Brick Road 🌪 "
 intro: On sale now 🎟
 hero_image: /uploads/woz.jpg
-hero_focus: 25
+hero_focus: 15
 closing_quote: See you over the rainbow!
 cta_label: 🎟 TICKETS 🌈
 cta_url: https://pytnet.org/shows/the-wizard-of-oz/
