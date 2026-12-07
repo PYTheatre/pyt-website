@@ -624,6 +624,8 @@ collections:
           - { name: "winter_details_label", label: "Winter Studio Classes — expand link wording", widget: "string", required: false, hint: "Leave blank for About this class." }
           - { name: "schedule_label", label: "Card label — schedule (optional)", widget: "string", required: false, hint: "Leave blank for Schedule." }
           - { name: "tuition_label", label: "Card label — tuition (optional)", widget: "string", required: false, hint: "Leave blank for Tuition." }
+          - { name: "camps_heading", label: "Camps section — heading", widget: "string", required: false, hint: "Leave blank for Camps." }
+          - { name: "other_programs_heading", label: "Other programs section — heading", widget: "string", required: false, hint: "Shown above any Class or Studio Intensive cards that are not in the Winter Studio Classes section. Leave blank for no heading." }
           - name: "winter_days"
             label: "Winter Studio Classes — day groups"
             widget: "list"
