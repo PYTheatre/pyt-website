@@ -251,7 +251,12 @@ main:has(> :last-child:is(.board-section, .auditions-promo-section, .inquiry-sec
    matching the text if either is ever re-tuned. Setting font-size on an
    image changes nothing visible; it is only there to make "ch" measure
    the same as it does for the words underneath. */
-main:has(.page-body) .page-hero-img,
+/* Staff-created pages (.page-body) now run the photo the full width of
+   the page, to match the title and text. Casting keeps the 68ch cap. */
+main:has(.page-body) .page-hero-img {
+  max-width: none;
+}
+
 main:has(.casting-body) .page-hero-img {
   font-size: 1.08rem;
   max-width: 68ch;
