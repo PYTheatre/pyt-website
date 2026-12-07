@@ -20,5 +20,57 @@
   <body>
     <!-- Include the script that builds the page and powers Decap CMS -->
     <script src="https://unpkg.com/decap-cms@3.10.1/dist/decap-cms.js"></script>
+
+    <!--
+      "View live page" link (added 2026-12-07)
+      ----------------------------------------
+      On an existing Pages entry, shows a button in the bottom-right corner
+      that opens that page on the public site in a new tab. The address is
+      worked out from the entry's file name the same way the website builds
+      it: emoji and punctuation removed, lower case. New (unsaved) pages get
+      no button. Nothing here changes what is saved.
+    -->
+    <script>
+      (function () {
+        var SITE = "https://pytnet.org/";
+        var LINK_ID = "pyt-live-link";
+
+        function liveUrlFromHash() {
+          var m = location.hash.match(/#\/collections\/pages\/entries\/(.+)$/);
+          if (!m) return null;
+          var slug;
+          try { slug = decodeURIComponent(m[1]); } catch (e) { return null; }
+          var clean = slug.toLowerCase().replace(/[^a-z0-9-]/g, "");
+          return clean ? SITE + clean + "/" : null;
+        }
+
+        function update() {
+          var url = liveUrlFromHash();
+          var link = document.getElementById(LINK_ID);
+          if (!url) {
+            if (link) link.remove();
+            return;
+          }
+          if (!link) {
+            link = document.createElement("a");
+            link.id = LINK_ID;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "View live page \u2197";
+            link.style.cssText =
+              "position:fixed;right:24px;bottom:24px;z-index:9999;" +
+              "background:#1e3a44;color:#fff;padding:10px 16px;border-radius:999px;" +
+              "font:600 14px/1 system-ui,sans-serif;text-decoration:none;" +
+              "box-shadow:0 4px 14px rgba(0,0,0,.25);";
+            document.body.appendChild(link);
+          }
+          link.href = url;
+        }
+
+        window.addEventListener("hashchange", update);
+        document.addEventListener("DOMContentLoaded", update);
+        setInterval(update, 1000);
+      })();
+    </script>
   </body>
 </html>
