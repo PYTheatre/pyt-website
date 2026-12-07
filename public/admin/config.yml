@@ -186,6 +186,9 @@ collections:
         hint: "Open = show the Register button (needs a link above). Coming soon = grey 'Registration coming soon'. Closed = a sign saying registration is closed until next year; the Register button is hidden even if the link is still saved, so nobody lands on a closed form."
       - { name: "registration_note", label: "Registration wording (optional)", widget: "string", required: false, hint: "Replaces the standard wording, e.g. 'Registration opens 1 March' or 'Closed until Fall 2027'. Leave blank for 'Registration closed until next year' / 'Registration coming soon'." }
       - { name: "scholarships_available", label: "Scholarships available?", widget: "boolean", default: false }
+      - { name: "photo", label: "Photo (optional)", widget: "image", required: false, hint: "Shown on the card above the description. Landscape works best. Leave blank for no photo." }
+      - { name: "photo_alt", label: "Photo description (optional)", widget: "string", required: false, hint: "For screen readers. Leave blank if the photo is decorative." }
+      - { name: "register_label", label: "Register button wording (optional)", widget: "string", required: false, hint: "Leave blank for Register on Active.com." }
  
   # ============================================================
   # STORIES ON STAGE PRODUCTIONS — one entry per production.
@@ -613,6 +616,35 @@ collections:
           - { name: "contact_intro", label: "Contact card — intro line", widget: "text", required: false, default: "Including cancellation and transfer requests.", hint: "One short line under the contact card heading, above the form." }
           - { name: "summer_cancellation_heading", label: "Summer block — cancellation heading", widget: "string", required: false, default: "Cancellation & transfer policy" }
           - { name: "summer_cancellation_body", label: "Summer block — cancellation policy", widget: "text", required: false }
+          - { name: "cancellation_contact_note", label: "Summer block — cancellation sentence", widget: "string", required: false, default: "Cancellation requests: please use the contact form below." }
+          - { name: "winter_heading", label: "Winter Studio Classes — heading", widget: "string", required: false }
+          - { name: "winter_intro", label: "Winter Studio Classes — format intro", widget: "text", required: false, hint: "Shown above the day groups. Leave a blank line between paragraphs." }
+          - { name: "winter_register_url", label: "Winter Studio Classes — Register link", widget: "string", required: false, hint: "Shows one Register button under the classes. Leave blank to hide it." }
+          - { name: "winter_register_label", label: "Winter Studio Classes — Register button wording", widget: "string", required: false, hint: "Leave blank for Register on Active.com." }
+          - { name: "winter_details_label", label: "Winter Studio Classes — expand link wording", widget: "string", required: false, hint: "Leave blank for About this class." }
+          - { name: "schedule_label", label: "Card label — schedule (optional)", widget: "string", required: false, hint: "Leave blank for Schedule." }
+          - { name: "tuition_label", label: "Card label — tuition (optional)", widget: "string", required: false, hint: "Leave blank for Tuition." }
+          - name: "winter_days"
+            label: "Winter Studio Classes — day groups"
+            widget: "list"
+            required: false
+            summary: "{{day}}"
+            hint: "One entry per day of the week, with that day's classes inside it, in display order."
+            fields:
+              - { name: "day", label: "Day", widget: "string", hint: "Example: Mondays" }
+              - { name: "dates", label: "Dates", widget: "string", required: false, hint: "Example: January 25th – March 29th" }
+              - { name: "no_class_note", label: "No-class note", widget: "string", required: false, hint: "Example: No class on 2/15 and 3/8" }
+              - name: "classes"
+                label: "Classes"
+                widget: "list"
+                required: false
+                summary: "{{name}}"
+                fields:
+                  - { name: "name", label: "Class name", widget: "string" }
+                  - { name: "ages", label: "Ages", widget: "string", required: false, hint: "Example: Ages 9-12" }
+                  - { name: "time", label: "Time", widget: "string", required: false, hint: "Example: 3:30 – 4:30pm" }
+                  - { name: "price", label: "Price", widget: "string", required: false, hint: "Example: $325" }
+                  - { name: "description", label: "Description", widget: "text", required: false }
  
       # --- School Play in a Box Page (For Educators) ---
 
