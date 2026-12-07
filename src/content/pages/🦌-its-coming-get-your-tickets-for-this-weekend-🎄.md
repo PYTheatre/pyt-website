@@ -1,6 +1,6 @@
 ---
 title: 🦌 It's Coming! Get your tickets for this weekend 🎄
-hero_image: /uploads/xmas.jpg
+hero_image: /uploads/the-night-before-christmas.jpg
 hero_focus: 50
 cta_label: Tickets
 cta_url: https://tickets.mvcpa.com/eventperformances.asp?evt=769
