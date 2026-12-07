@@ -44,6 +44,12 @@ const tuitionLabel = ((pageContent as any).tuition_label || "").trim() || "Tuiti
 const cancellationContactNote =
   ((pageContent as any).cancellation_contact_note || "").trim() ||
   "Cancellation requests: please use the contact form below.";
+// CAMPS AND OTHER PROGRAMS (added 2026-12-07). Camps get their own section
+// (anchor #camps). Any other program types appear below in their own section.
+const campPrograms = programs.filter((p) => p.data.program_type === "Camp");
+const otherPrograms = programs.filter((p) => p.data.program_type !== "Camp");
+const campsHeading = ((pageContent as any).camps_heading || "").trim() || "Camps";
+const otherProgramsHeading = ((pageContent as any).other_programs_heading || "").trim();
 const contactIntro =
   ((pageContent as any).contact_intro || "").trim() ||
   "Including cancellation and transfer requests.";
@@ -141,7 +147,7 @@ const contactIntro =
   )}
 
   {winterDays.length > 0 && (
-    <section class="section winter-section">
+    <section class="section winter-section" id="classes">
       <div class="container">
         <div class="winter-head">
           <h2 class="winter-heading">{winterHeading}</h2>
@@ -197,8 +203,13 @@ const contactIntro =
     </section>
   )}
 
-  <section class="section programs-section">
+  {[
+    { id: "camps", heading: campsHeading, items: campPrograms, contact: true },
+    { id: "other-programs", heading: otherProgramsHeading, items: otherPrograms, contact: false },
+  ].map((group) => (group.items.length > 0 || group.contact) && (
+  <section class="section programs-section" id={group.id}>
     <div class="container">
+      {group.heading && <h2 class="programs-group-heading">{group.heading}</h2>}
       {/* The Type / Season filter dropdowns and the "Showing all N
           programs" counter were removed 2026-08-23 (PM request). With
           only a couple of programs listed they were more furniture
@@ -207,8 +218,8 @@ const contactIntro =
           the markup it needs is still here. */}
 
       <!-- Program cards -->
-      <ul class="program-list" id="program-list">
-        {programs.map((program) => (
+      <ul class="program-list" id={`${group.id}-list`}>
+        {group.items.map((program) => (
           <li
             class="program-card"
             data-type={program.data.program_type}
@@ -294,21 +305,24 @@ const contactIntro =
             It carries no data-type / data-season attributes, so if the
             filters are ever restored this card must be excluded from
             them (it should never be filtered away). */}
-        <li class="program-card program-card-contact">
-          <h2>{contactHeading}</h2>
-          {contactIntro && <p class="program-description">{contactIntro}</p>}
-          <div class="program-contact-form">
-            <ContactForm
-              route="education"
-              source="Classes &amp; Camps page"
-              submitLabel="Send message"
-            />
-          </div>
-        </li>
+        {group.contact && (
+          <li class="program-card program-card-contact">
+            <h2>{contactHeading}</h2>
+            {contactIntro && <p class="program-description">{contactIntro}</p>}
+            <div class="program-contact-form">
+              <ContactForm
+                route="education"
+                source="Classes &amp; Camps page"
+                submitLabel="Send message"
+              />
+            </div>
+          </li>
+        )}
       </ul>
 
     </div>
   </section>
+  ))}
 
 </BaseLayout>
 
@@ -655,5 +669,6 @@ const contactIntro =
     border-radius: var(--radius);
     margin: 0 0 var(--space-sm);
   }
+  .programs-group-heading { font-size: 1.75rem; margin: 0 0 var(--space-md); }
   .program-note { font-size: 0.9rem; color: var(--ink-muted); margin: 0 0 var(--space-sm); }
 </style>
