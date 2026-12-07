@@ -115,7 +115,12 @@ const bodyHtml = renderMarkdown(page.body || "");
      whole column into the middle of the page while the title, photo and
      buttons stayed on the left edge. Now everything shares one edge. */
   .page-prose > :global(*) {
-    max-width: 68ch;
+    max-width: none;
+  }
+
+  /* Photos fill the same width as the title and text above them. */
+  .page-prose :global(img) {
+    width: 100%;
   }
 
   /* No stray margin under the last paragraph: the section padding
