@@ -8,7 +8,7 @@ end_date: 2027-03-21
 date_display: March 13-21, 2027
 venue: Mountain View Center for the Performing Arts, Main Stage
 runtime_minutes: 120
-poster: /uploads/unnamed.png
+poster: /uploads/2026-27-season-artwork-for-socials.png
 synopsis: >-
   Based on the “Greatest Movie Musical of All Time,” this Hollywood classic is
   packed with hilarious situations, snappy dialogue, and a hit-parade score that
