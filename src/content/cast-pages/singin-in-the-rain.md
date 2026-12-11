@@ -1,6 +1,6 @@
 ---
 show_title: Singin' in the Rain Cast Page
-password: goodmorning
+password: glorious
 intro: ""
 resources_heading: ""
 resources_note: ""
