@@ -45,12 +45,14 @@
     {
       "title": "Winter Camp",
       "image": "/uploads/img_0847.jpeg",
-      "url": "https://pytnet.org/programs/"
+      "url": "https://pytnet.org/programs/",
+      "subtitle": "Register"
     },
     {
       "title": "Winter Classes",
       "url": "https://pytnet.org/programs/",
-      "image": "/uploads/img_0848.jpeg"
+      "image": "/uploads/img_0848.jpeg",
+      "subtitle": "Register"
     },
     {
       "title": "A Connecticut Yankee in King Arthur’s Court",
