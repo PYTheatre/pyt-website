@@ -43,6 +43,11 @@
   "discovery_heading": "What's next",
   "discovery_cards": [
     {
+      "title": "Winter Camp",
+      "image": "/uploads/img_0847.jpeg",
+      "url": "https://pytnet.org/programs/"
+    },
+    {
       "title": "Singin' In The Rain",
       "subtitle": "Tickets",
       "image": "/uploads/2026-27-season-artwork-for-socials.png",
@@ -53,6 +58,11 @@
       "subtitle": "Tickets",
       "image": "/uploads/arthur.jpg",
       "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=770"
+    },
+    {
+      "title": "Winter Classes",
+      "url": "https://pytnet.org/programs/",
+      "image": "/uploads/img_0848.jpeg"
     }
   ],
   "hero_image": "",
