@@ -48,10 +48,9 @@
       "url": "https://pytnet.org/programs/"
     },
     {
-      "title": "Singin' In The Rain",
-      "subtitle": "Tickets",
-      "image": "/uploads/2026-27-season-artwork-for-socials.png",
-      "url": "https://pytnet.org/shows/singin-in-the-rain/"
+      "title": "Winter Classes",
+      "url": "https://pytnet.org/programs/",
+      "image": "/uploads/img_0848.jpeg"
     },
     {
       "title": "A Connecticut Yankee in King Arthur’s Court",
@@ -60,9 +59,10 @@
       "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=770"
     },
     {
-      "title": "Winter Classes",
-      "url": "https://pytnet.org/programs/",
-      "image": "/uploads/img_0848.jpeg"
+      "title": "Singin' In The Rain",
+      "subtitle": "Tickets",
+      "image": "/uploads/2026-27-season-artwork-for-socials.png",
+      "url": "https://pytnet.org/shows/singin-in-the-rain/"
     }
   ],
   "hero_image": "",
