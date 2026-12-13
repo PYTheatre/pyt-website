@@ -43,22 +43,10 @@
   "discovery_heading": "What's next",
   "discovery_cards": [
     {
-      "title": "The Night Before Christmas",
-      "subtitle": "Tickets",
-      "image": "/uploads/copy-of-untitled.jpg",
-      "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=769"
-    },
-    {
       "title": "Singin' In The Rain",
       "subtitle": "Tickets",
       "image": "/uploads/2026-27-season-artwork-for-socials.png",
       "url": "https://pytnet.org/shows/singin-in-the-rain/"
-    },
-    {
-      "title": "Cabaret Fundraiser",
-      "subtitle": "Tickets",
-      "image": "/uploads/img_0518.png",
-      "url": "https://www.eventbrite.com/e/pyteen-cabaret-fundraiser-tickets-2004833516015"
     },
     {
       "title": "A Connecticut Yankee in King Arthur’s Court",
