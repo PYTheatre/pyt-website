@@ -77,6 +77,7 @@ performances:
   - date_label: Saturday, March 20
     time_label: 7:30pm
     cast: Chaplin
+    buy_url: https://tickets.mvcpa.com/orderticketsvenue.asp?p=2833&src=&_ga=GA1.1.493230370.1772476169&_gl=
   - date_label: Sunday, March 21
     time_label: 1pm
     cast: Pickford
