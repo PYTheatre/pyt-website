@@ -73,6 +73,10 @@ const shows = defineCollection({
     // so one half-filled row doesn't discard the whole list; the page template
     // filters rows missing the essentials before rendering. The outer catch()
     // guards against a wholly malformed value failing the build.
+    // Creative team (added 2026-12-14). Studio shows use director only.
+    director: z.string().optional(),
+    vocal_director: z.string().optional(),
+    choreographer: z.string().optional(),
     double_cast: z.boolean().optional().catch(undefined),
     cast_a_name: z.string().optional(),
     cast_b_name: z.string().optional(),
@@ -135,6 +139,7 @@ const storiesOnStage = defineCollection({
     end_date: z.coerce.date(),
     date_display: z.string(),
     venue: z.string(),
+    director: z.string().optional(),
     synopsis: z.string(),
     poster: z.string().optional(),
     public_ticketing_url: z.string().optional(),
