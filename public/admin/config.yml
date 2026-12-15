@@ -133,6 +133,9 @@ collections:
       # performance, telling them which cast plays when, with a buy link
       # straight to that performance.
       - { name: "double_cast", label: "This show is double cast", widget: "boolean", required: false, default: false, hint: "Tick this if the show has two casts performing on different dates. It turns on the 'Performances & casts' schedule below. Leave unticked for single-cast shows." }
+      - { name: "director", label: "Director", widget: "string", required: false, hint: "Name(s) as they should appear on the page. Leave blank to hide." }
+      - { name: "vocal_director", label: "Vocal Director (Center Stage Musicals only)", widget: "string", required: false, hint: "Leave blank for studio shows." }
+      - { name: "choreographer", label: "Choreographer (Center Stage Musicals only)", widget: "string", required: false, hint: "Leave blank for studio shows." }
       - { name: "cast_a_name", label: "Cast name 1 (for your reference)", widget: "string", required: false, hint: "Example: Ruby Cast. Just a reminder for you while filling in the list below — type the cast name into each performance row." }
       - { name: "cast_b_name", label: "Cast name 2 (for your reference)", widget: "string", required: false, hint: "Example: Emerald Cast." }
       - name: "performances"
@@ -213,6 +216,7 @@ collections:
       - { name: "end_date", label: "Last performance date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: false }
       - { name: "date_display", label: "Date display text", widget: "string", hint: "How dates appear on the card. Example: October 10–25, 2026" }
       - { name: "venue", label: "Venue", widget: "string", default: "PYT Studio Theatre + touring" }
+      - { name: "director", label: "Director", widget: "string", required: false, hint: "Leave blank to hide." }
       - { name: "synopsis", label: "Short synopsis", widget: "text", hint: "2–3 sentences. Stories on Stage cards are smaller than Center Stage Musicals show cards." }
       - { name: "poster", label: "Poster image", widget: "image", required: false, hint: "Upload an optional poster. If empty, a colored placeholder is used. Photos: max 1800 px wide, JPEG, under 300 KB." }
       - { name: "public_ticketing_url", label: "Buy Tickets link (public performances)", widget: "string", required: false, hint: "Leave blank to hide the Buy Tickets button." }
