@@ -53,6 +53,7 @@ performances:
   - date_label: Saturday, March 13
     time_label: 2pm
     cast: Chaplin
+    buy_url: https://tickets.mvcpa.com/orderticketsvenue.asp?p=2829&src=&_ga=GA1.1.493230370.1772476169&_gl=
   - date_label: Saturday, March 13
     time_label: 7:30pm
     cast: Pickford
