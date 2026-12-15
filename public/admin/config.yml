@@ -1355,9 +1355,8 @@ collections:
                 label: "Dropdown items (leave empty for a plain link with no dropdown)"
                 widget: "list"
                 max: 8
-                hint: "Maximum 8 per button. Leave empty for a plain link."
                 summary: "{{fields.label}}"
-                hint: "One row per dropdown item, in the order they should appear. Leave this list empty if the button should just be a plain link (like Calendar)."
+                hint: "One row per dropdown item, in the order they should appear. Maximum 8. Leave this list empty if the button should just be a plain link (like Calendar)."
                 fields:
                   - { name: "label", label: "Label", widget: "string", hint: "Example: The Wizard of Oz" }
                   - { name: "url", label: "Link", widget: "string", hint: "Example: /shows/the-wizard-of-oz, or /musicals for a whole category." }
