@@ -13,5 +13,5 @@ synopsis: >-
 
   📚 PYT will give away two picture books in a special draw at the end of each Saturday show - anyone who turns up can enter! 🎁
 poster: /uploads/alice.jpg
-public_ticketing_url: https://tickets.mvcpa.com/eventperformances.asp?evt=773
+public_ticketing_url: https://pytnet.org/stories-on-stage/alice-in-wonderland/
 ---
