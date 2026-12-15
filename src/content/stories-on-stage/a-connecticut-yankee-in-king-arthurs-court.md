@@ -4,6 +4,7 @@ start_date: 2027-01-22
 end_date: 2027-01-23
 date_display: January 22 & 23, 2027
 venue: Mountain View Center for the Performing Arts, Second Stage
+director: Bill Olsen
 synopsis: A modern kid on a castle tour gets accidentally transported to the
   court of King Arthur, and her cell phone definitely does not have service.
   Based on Mark Twain’s classic, this fun retelling is full of laughs as our
