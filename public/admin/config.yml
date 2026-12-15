@@ -1400,10 +1400,10 @@ collections:
       # site structure — these two are just wording that comes up
       # often (e.g. "Center" vs "Centre" spelling).
       - name: "nav-labels"
-        label: "Navigation Labels"
+        label: "Spanish Button: Site Address"
         file: "src/content/settings/nav-labels.json"
         fields:
-          - { name: "site_origin", label: "Site address (for the ES translate button)", widget: "string", hint: "The site's own web address, no trailing slash — e.g. https://pytnet.org. Used only to build the 'back to English' link when someone uses the ES button. IMPORTANT: update this once the real pytnet.org domain is connected, or the 'back to English' link will point at the wrong place." }
+          - { name: "site_origin", label: "Site address (for the English link on the Spanish pages)", widget: "string", hint: "The site's own web address, no trailing slash — e.g. https://pytnet.org. Used only by the English link on the translated Spanish pages (the Español button in the footer). IMPORTANT: update this once the real pytnet.org domain is connected, or the 'back to English' link will point at the wrong place." }
 
       # --- Navigation — full menu (2026-08-20) ---
       # Every item in the top nav bar, in order, including each
