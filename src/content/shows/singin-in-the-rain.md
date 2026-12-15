@@ -65,12 +65,15 @@ performances:
   - date_label: Thursday, March 18
     time_label: 9:30am
     cast: Pickford
+    buy_url: Phone call only 650-903-6000
   - date_label: Friday, March 19
     time_label: 9:30am
     cast: Chaplin
+    buy_url: Phone call only 650-903-6000
   - date_label: Saturday, March 20
     time_label: 2pm
     cast: Pickford
+    buy_url: https://tickets.mvcpa.com/orderticketsvenue.asp?p=2832&src=&_ga=GA1.1.493230370.1772476169&_gl=
   - date_label: Saturday, March 20
     time_label: 7:30pm
     cast: Chaplin
