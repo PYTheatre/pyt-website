@@ -15,5 +15,5 @@ synopsis: >-
 
   📚 PYT will give away two picture books in a special draw at the end of each Saturday show - anyone who turns up can enter! 🎁
 poster: /uploads/arthur.jpg
-public_ticketing_url: https://tickets.mvcpa.com/eventperformances.asp?evt=770
+public_ticketing_url: https://pytnet.org/stories-on-stage/a-connecticut-yankee-in-king-arthurs-court/
 ---
