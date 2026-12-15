@@ -1369,7 +1369,9 @@ collections:
             label: "Nav bar items"
             widget: "list"
             summary: "{{fields.label}}"
-            hint: "One row per top-level nav button, in the order they appear left to right (before Register/Donate)."
+            hint: "One row per top-level nav button, in the order they appear left to right (before Register/Donate). Maximum 8. More than 8 breaks the menu onto two lines."
+            min: 1
+            max: 8
             fields:
               - { name: "label", label: "Label", widget: "string", hint: "Example: Auditions" }
               - { name: "url", label: "Where the button itself goes", widget: "string", hint: "Used when someone clicks the label directly (not a dropdown item). Example: /audition" }
@@ -1377,6 +1379,8 @@ collections:
               - name: "children"
                 label: "Dropdown items (leave empty for a plain link with no dropdown)"
                 widget: "list"
+                max: 8
+                hint: "Maximum 8 per button. Leave empty for a plain link."
                 summary: "{{fields.label}}"
                 hint: "One row per dropdown item, in the order they should appear. Leave this list empty if the button should just be a plain link (like Calendar)."
                 fields:
