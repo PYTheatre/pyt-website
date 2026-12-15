@@ -60,12 +60,24 @@ const hasSchedule = data.double_cast === true && performances.length > 0;
   <article class="show-detail">
     <div class="container show-grid">
       <!-- Poster column -->
+      <div class="show-poster-col">
       <div
         class="show-poster-large"
         style={data.poster ? `background-image: url(${data.poster}); background-size: cover; background-position: center;` : ""}
       >
         {!data.poster && (
           <span class="poster-placeholder-large">{data.title}</span>
+        )}
+      </div>
+        {(data.director || data.vocal_director || data.choreographer) && (
+          <div class="creative-team">
+            <h3 class="creative-team-head">Creative team</h3>
+            <ul class="creative-team-list">
+              {data.director && (<li><span class="ct-role">Director</span><span class="ct-name">{data.director}</span></li>)}
+              {data.vocal_director && (<li><span class="ct-role">Vocal Director</span><span class="ct-name">{data.vocal_director}</span></li>)}
+              {data.choreographer && (<li><span class="ct-role">Choreographer</span><span class="ct-name">{data.choreographer}</span></li>)}
+            </ul>
+          </div>
         )}
       </div>
  
@@ -145,6 +157,7 @@ const hasSchedule = data.double_cast === true && performances.length > 0;
             <p>{para}</p>
           ))}
         </div>
+
  
         {hasSchedule && (
           <section id="cast-schedule" class="cast-schedule" aria-labelledby="cast-schedule-heading">
@@ -384,3 +397,14 @@ const hasSchedule = data.double_cast === true && performances.length > 0;
     }
   }
 </style>
+<style>
+  .show-poster-col { display: flex; flex-direction: column; gap: var(--space-md); flex: 1; min-width: 0; }
+  .creative-team { margin: 0;  padding-top: 1rem; border-top: none; }
+  .creative-team-head { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.5rem; color: var(--ink-muted, #5b6f76); }
+  .creative-team-list { list-style: none; margin: 0; padding: 0; }
+  .creative-team-list li { display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 6px 0; border-bottom: none; }
+  .ct-role { color: var(--ink-muted, #5b6f76); font-size: 0.95rem; }
+  .ct-name { font-weight: 700; }
+  @media (max-width: 719px) { .creative-team-list li { grid-template-columns: 1fr; gap: 0; } }
+</style>
+
