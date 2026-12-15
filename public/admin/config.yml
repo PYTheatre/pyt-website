@@ -155,7 +155,7 @@ collections:
   # One form covers all four, with a "Program type" dropdown.
   # ============================================================
   - name: "programs"
-    label: "Classes & Camps"
+    label: "Classes & Camps: Program Cards"
     label_singular: "Program"
     description: "Classes, camps, and Studio Intensives. Each program is a card on the Programs page that links out to Active.com for registration. (Stories on Stage productions have their own section.)"
     folder: "src/content/programs"
@@ -590,8 +590,8 @@ collections:
       # "What is Stories on Stage?" explainer paragraphs.
 
   - name: "learning-settings"
-    label: "Classes, Camps & Schools"
-    label_singular: "Classes, Camps & Schools"
+    label: "Classes & Camps: Page Text and School Pages"
+    label_singular: "Classes & Camps: Page Text and School Pages"
     description: "Intro text for Classes & Camps, and the two pages aimed at schools."
     delete: false
     editor:
