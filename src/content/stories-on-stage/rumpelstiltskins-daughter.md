@@ -14,6 +14,6 @@ synopsis: >-
 
   📚 PYT will give away two picture books in a special draw at the end of each Saturday show - anyone who turns up can enter! 🎁
 poster: /uploads/rumpel.jpg
-public_ticketing_url: https://tickets.mvcpa.com/eventperformances.asp?evt=771
+public_ticketing_url: https://pytnet.org/stories-on-stage/rumpelstiltskins-daughter/
 school_bookings_url: 650-903-6000 performingarts@mvcpa.com
 ---
