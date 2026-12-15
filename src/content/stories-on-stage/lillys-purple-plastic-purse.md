@@ -14,5 +14,5 @@ synopsis: >-
 
   📚 PYT will give away two picture books in a special draw at the end of each Saturday show - anyone who turns up can enter! 🎁
 poster: /uploads/lilly.jpg
-public_ticketing_url: https://tickets.mvcpa.com/eventperformances.asp?evt=772
+public_ticketing_url: https://pytnet.org/stories-on-stage/lillys-purple-plastic-purse/
 ---
