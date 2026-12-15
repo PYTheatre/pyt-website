@@ -56,7 +56,6 @@ import campaign from "../content/settings/donation-campaign.json";
 import donatePage from "../content/settings/donate-page.json";
 import corporate from "../content/settings/corporate-giving.json";
 import DonorRecognition from "../components/DonorRecognition.astro";
-import giftFunds from "../content/settings/gift-funds.json";
 
 /* Block Markdown -> HTML. breaks: true so a single newline inside a CMS
    field becomes a line break, which is what staff expect when they press
@@ -120,16 +119,9 @@ const soapboxDonateUrl =
   txt(donatePage.soapbox_donate_url) || "https://pyt.secure.nonprofitsoapbox.com/donate";
 
 /* ---------------- Giving levels / what your gift funds ---------------- */
-const giftItems = (giftFunds?.items ?? []).filter(
-  (it: any) => it && (txt(it.amount) || txt(it.description))
-);
-const giftHeading = txt((giftFunds as any)?.heading);
-const giftIntro = txt((giftFunds as any)?.intro);
-const giftButtonLabel = txt((giftFunds as any)?.button_label) || "Donate";
 // The employer-matching note. This has been saved in the CMS for months but
 // was never rendered anywhere; it is shown here, under the list.
 const matchingNote = txt((donatePage as any).matching_note);
-const showGiving = giftItems.length > 0 || !!giftHeading || !!giftIntro;
 
 /* ---------------- Corporate sponsorship ----------------
    The five tiers are a LADDER, not a row of cards (2026-08-21, second
@@ -251,36 +243,12 @@ const showSponsor = sponsorItems.length > 0 || !!sponsorHeading || !!sponsorIntr
     intro, the amounts and the button label all live together. The whole
     section disappears if staff clear the heading, the intro AND the list.
   -->
-  {showGiving && (
-    <section class="section giving-section" id="giving-levels">
+  {/* Giving Levels section removed 2026-12-14 (no longer used). The
+     employer-matching note is kept: it was rendered inside that section. */}
+  {matchingNote && (
+    <section class="section giving-section" id="matching">
       <div class="container">
-        <!-- Donate button removed 2026-09-22 (PM request) — this
-             section now has only the heading and intro; the campaign
-             block above it, and the Giving Levels list below it, each
-             already have their own Donate. giftButtonLabel and
-             soapboxDonateUrl stay defined further up the file: other
-             buttons on this page still use soapboxDonateUrl. -->
-        <div class="giving-head">
-          <div class="giving-head-text">
-            {giftHeading && <h2 class="section-head">{giftHeading}</h2>}
-            {giftIntro && <div class="giving-intro rich" set:html={md(giftIntro)} />}
-          </div>
-        </div>
-
-        {giftItems.length > 0 && (
-          <ul class="giving-list">
-            {giftItems.map((item: any) => (
-              <li class="giving-row">
-                <span class="giving-amount">{txt(item.amount)}</span>
-                {txt(item.description) && (
-                  <span class="giving-desc rich-inline" set:html={mdInline(item.description)} />
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        {matchingNote && <div class="giving-matching rich" set:html={md(matchingNote)} />}
+        <div class="giving-matching rich" set:html={md(matchingNote)} />
       </div>
     </section>
   )}
