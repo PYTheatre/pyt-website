@@ -43,7 +43,7 @@ audition_url: https://campscui.active.com/orgs/PeninsulaYouthTheatre?mc_cid=ac94
 audition_start: 2026-12-05
 audition_end: 2026-12-06
 audition_display: December 5 & 6, 2026
-double_cast: false
+double_cast: true
 director: Karen Simpson
 vocal_director: Amy Heumann
 choreographer: Jennifer Tipton
