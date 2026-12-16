@@ -8,6 +8,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import PageHero from "../components/PageHero.astro";
 import about from "../content/settings/about-page.json";
+import { renderMarkdown } from "../lib/markdown";
 
 // Split the story into paragraphs at blank lines.
 const paragraphs = about.story.split("\n\n").filter((p) => p.trim().length > 0);
@@ -39,6 +40,10 @@ const castingLinkLead =
     : "Curious how we cast our shows? Read about";
 const castingLinkTail =
   a.casting_link_tail !== undefined ? a.casting_link_tail : ".";
+// Where each link goes. Editable in the CMS (2026-12-15). If a URL is left
+// blank, the link falls back to the current page.
+const awardsLinkUrl = (a.awards_link_url || "").trim() || "/judy-robe-spirits-awards";
+const castingLinkUrl = (a.casting_link_url || "").trim() || "/casting";
 
 // Board members (optional — may not exist on older versions of the file).
 // If the field is missing or the list is empty, the whole section is hidden.
@@ -93,15 +98,15 @@ function getInitials(name: string): string {
   <section class="section about-section">
     <div class="container about-grid">
       <div class="about-story">
-        {paragraphs.map((p) => <p>{p}</p>)}
+        <div set:html={renderMarkdown(about.story)} />
         {awardsLinkLabel && (
           <p class="about-awards-link">
-            {awardsLinkLead} <a href="/judy-robe-spirits-awards">{awardsLinkLabel}</a>{awardsLinkTail}
+            {awardsLinkLead} <a href={awardsLinkUrl}>{awardsLinkLabel}</a>{awardsLinkTail}
           </p>
         )}
         {castingLinkLabel && (
           <p class="about-awards-link">
-            {castingLinkLead} <a href="/casting">{castingLinkLabel}</a>{castingLinkTail}
+            {castingLinkLead} <a href={castingLinkUrl}>{castingLinkLabel}</a>{castingLinkTail}
           </p>
         )}
       </div>
@@ -163,7 +168,7 @@ function getInitials(name: string): string {
     <section class="section staff-section">
       <div class="container">
         <h2 class="section-head">{staffHeading}</h2>
-        {staffBlurb && <p class="board-blurb">{staffBlurb}</p>}
+        {staffBlurb && <div class="board-blurb" set:html={renderMarkdown(staffBlurb)} />}
 
         <ul class="board-grid">
           {staffMembers.map((m: any) => (
@@ -192,7 +197,7 @@ function getInitials(name: string): string {
     <section class="section artist-section">
       <div class="container">
         <h2 class="section-head">{artistHeading}</h2>
-        {artistBlurb && <p class="board-blurb">{artistBlurb}</p>}
+        {artistBlurb && <div class="board-blurb" set:html={renderMarkdown(artistBlurb)} />}
 
         <ul class="board-grid">
           {artistMembers.map((m: any) => (
@@ -221,7 +226,7 @@ function getInitials(name: string): string {
     <section class="section volunteer-section">
       <div class="container">
         <h2 class="section-head">{volunteerHeading}</h2>
-        {volunteerBlurb && <p class="board-blurb">{volunteerBlurb}</p>}
+        {volunteerBlurb && <div class="board-blurb" set:html={renderMarkdown(volunteerBlurb)} />}
 
         <ul class="board-grid">
           {volunteerMembers.map((m: any) => (
@@ -250,7 +255,7 @@ function getInitials(name: string): string {
     <section class="section board-section">
       <div class="container">
         <h2 class="section-head">{boardHeading}</h2>
-        {boardBlurb && <p class="board-blurb">{boardBlurb}</p>}
+        {boardBlurb && <div class="board-blurb" set:html={renderMarkdown(boardBlurb)} />}
 
         <ul class="board-grid">
           {boardMembers.map((m: any) => (
