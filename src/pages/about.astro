@@ -322,6 +322,13 @@ function getInitials(name: string): string {
     margin-bottom: var(--space-md);
   }
 
+  /* Links in the story (Markdown, so also outside Astro's scoping) use the
+     same pink underlined style as the awards link. (2026-12-15) */
+  :global(.about-story a) {
+    color: var(--accent-deep);
+    text-decoration: underline;
+  }
+
   /* SAME STYLE AS EVERY OTHER CONTACT BOX ON THE SITE (2026-09-22, PM
      request). Was a pale-teal panel with a plain grey border — the only
      contact box on the site that didn't match the pink-accent style
