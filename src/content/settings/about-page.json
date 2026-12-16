@@ -132,12 +132,12 @@
       "photo": "/uploads/screenshot-2026-10-03-at-19.35.45.png"
     }
   ],
-  "casting_link_lead": "PYT is a 501(c)(3) nonprofit. Your support — through tickets, donations, and time — is what keeps the curtain rising.",
+  "casting_link_lead": "PYT is a 501(c)(3) nonprofit.",
   "banner_image": "",
   "staff_section_heading": "PYT Staff",
   "eyebrow": "Our story",
   "ein": "77-0335126",
-  "casting_link_label": "",
+  "casting_link_label": "Your support — through tickets, donations, and time — is what keeps the curtain rising.",
   "awards_link_tail": "our tradition to celebrate outstanding performers and cast members each season.",
   "artist_section_heading": "Guest Artists",
   "volunteer_section_heading": "Starring Volunteers",
@@ -146,7 +146,7 @@
   "awards_link_label": "PYT's Judy Robe, and Spirit Awards,",
   "awards_link_lead": "Read more about",
   "title": "About PYT",
-  "casting_link_tail": "https://pytnet.org/ways-to-support/",
+  "casting_link_tail": "",
   "staff_members": [
     {
       "name": "Karen Simpson",
