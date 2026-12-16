@@ -1011,17 +1011,19 @@ collections:
         fields:
           - { name: "title", label: "Page title", widget: "string", default: "About Peninsula Youth Theatre" }
           - { name: "banner_image", label: "Banner image (wide strip near top)", widget: "image", required: false, hint: "Optional. A wide landscape image works best — it's shown as a short banner under the title. Leave empty to hide. Photos: max 1800 px wide, JPEG, under 300 KB." }
-          - { name: "story", label: "Story (multiple paragraphs)", widget: "text", hint: "The org's story. Use blank lines to separate paragraphs." }
+          - { name: "story", label: "Story (multiple paragraphs)", widget: "markdown", hint: "The org's story. Use blank lines to separate paragraphs. Links allowed: write [words](/page)." }
           - { name: "awards_link_lead", label: "Awards sentence — text before the link", widget: "string", required: false, hint: "Example: \"Learn about the\". The next field is the clickable part." }
           - { name: "awards_link_label", label: "Awards sentence — clickable link text", widget: "string", required: false, hint: "The clickable words linking to the Judy Robe & Spirit Awards page. Leave blank to hide this whole sentence." }
           - { name: "awards_link_tail", label: "Awards sentence — text after the link", widget: "string", required: false, hint: "Example: \", our tradition of celebrating performers each season.\" Include any leading comma/space." }
+          - { name: "awards_link_url", label: "Awards sentence — link address", widget: "string", required: false, hint: "Where the awards link goes. Use a page address such as /judy-robe-spirits-awards. Leave blank to go to that page." }
           - { name: "casting_link_lead", label: "Casting sentence — text before the link", widget: "string", required: false, hint: "Example: \"Curious how we cast our shows? Read about\". The next field is the clickable part." }
           - { name: "casting_link_label", label: "Casting sentence — clickable link text", widget: "string", required: false, hint: "The clickable words linking to the Casting page. Leave blank to hide this whole sentence." }
           - { name: "casting_link_tail", label: "Casting sentence — text after the link", widget: "string", required: false, hint: "Example: \".\" — any text after the link, including final punctuation." }
+          - { name: "casting_link_url", label: "Casting sentence — link address", widget: "string", required: false, hint: "Where the casting link goes. Use a page address such as /casting. Leave blank to go to that page." }
           - { name: "address", label: "Street address", widget: "string", required: false, default: "2500 Old Middlefield Way, Mountain View, CA 94043", hint: "Leave blank to hide this row from the Get in touch card." }
           - { name: "ein", label: "EIN (tax ID)", widget: "string", required: false, default: "77-0335126", hint: "Leave blank to hide this row from the Get in touch card." }
           - { name: "staff_section_heading", label: "Staff section heading", widget: "string", required: false, default: "Our Staff" }
-          - { name: "staff_section_blurb", label: "Staff section description (optional)", widget: "text", required: false, hint: "Optional short text under the Staff heading. Leave blank to omit." }
+          - { name: "staff_section_blurb", label: "Staff section description (optional)", widget: "markdown", required: false, hint: "Optional short text under the Staff heading. Leave blank to omit. Links allowed: write [words](/page)." }
           - name: "staff_members"
             label: "Staff members"
             widget: "list"
@@ -1033,7 +1035,7 @@ collections:
               - { name: "outside_title", label: "Extra detail (optional)", widget: "string", required: false, hint: "Optional second line. Example: Joined PYT in 2015" }
               - { name: "photo", label: "Headshot photo (square, optional)", widget: "image", required: false, hint: "A square photo works best. If empty, the person's initials are shown in a colored placeholder. Photos: max 1800 px wide, JPEG, under 300 KB." }
           - { name: "artist_section_heading", label: "Artists section heading", widget: "string", required: false, default: "Artists" }
-          - { name: "artist_section_blurb", label: "Artists section description (optional)", widget: "text", required: false, hint: "Optional short text under the Artists heading. Leave blank to omit." }
+          - { name: "artist_section_blurb", label: "Artists section description (optional)", widget: "markdown", required: false, hint: "Optional short text under the Artists heading. Leave blank to omit. Links allowed: write [words](/page)." }
           - name: "artist_members"
             label: "Artists"
             widget: "list"
@@ -1046,7 +1048,7 @@ collections:
               - { name: "photo", label: "Headshot photo (square, optional)", widget: "image", required: false, hint: "A square photo works best. If empty, the person's initials are shown in a colored placeholder. Photos: max 1800 px wide, JPEG, under 300 KB." }
           # Starring Volunteers (added 2026-09-23): fourth personnel section, shown between Artists and the Board.
           - { name: "volunteer_section_heading", label: "Starring Volunteers section heading", widget: "string", required: false, default: "Starring Volunteers" }
-          - { name: "volunteer_section_blurb", label: "Starring Volunteers section description (optional)", widget: "text", required: false, hint: "Optional short text under the heading. Leave blank to omit." }
+          - { name: "volunteer_section_blurb", label: "Starring Volunteers section description (optional)", widget: "markdown", required: false, hint: "Optional short text under the heading. Leave blank to omit. Links allowed: write [words](/page)." }
           - name: "volunteer_members"
             label: "Starring Volunteers"
             widget: "list"
@@ -1059,7 +1061,7 @@ collections:
               - { name: "outside_title", label: "Extra detail (optional)", widget: "string", required: false, hint: "Optional second line. Example: Volunteering since 2019" }
               - { name: "photo", label: "Headshot photo (square, optional)", widget: "image", required: false, hint: "A square photo works best. If empty, the person's initials are shown in a colored placeholder. Photos: max 1800 px wide, JPEG, under 300 KB." }
           - { name: "board_section_heading", label: "Board section heading", widget: "string", required: false, default: "Board of Directors" }
-          - { name: "board_section_blurb", label: "Board section description (optional)", widget: "text", required: false, hint: "Optional short text under the section heading. Leave blank to omit." }
+          - { name: "board_section_blurb", label: "Board section description (optional)", widget: "markdown", required: false, hint: "Optional short text under the section heading. Leave blank to omit. Links allowed: write [words](/page)." }
           - name: "board_members"
             label: "Board members"
             widget: "list"
