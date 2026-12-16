@@ -312,7 +312,11 @@ function getInitials(name: string): string {
     border-top: 1px solid var(--line);
   }
 
-  .about-story p {
+  /* :global() because the story paragraphs come from set:html (Markdown),
+     which Astro does not tag with its scoping attribute, so a plain
+     .about-story p rule never matched them and the paragraphs had no
+     space between them. (2026-12-15) */
+  :global(.about-story p) {
     font-size: 1.05rem;
     line-height: 1.7;
     margin-bottom: var(--space-md);
