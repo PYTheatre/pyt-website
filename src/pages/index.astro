@@ -293,6 +293,15 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
   </section>
 
   <script>
+    /* TAP TO COLOUR, NUMBERS BOXES (2026-12-15): on a phone there is no
+       hover, so a tap turns a box pink and a second tap turns it back. */
+    document.querySelectorAll<HTMLElement>(".stat").forEach((box) => {
+      box.addEventListener("click", () => {
+        box.classList.toggle("is-tapped");
+      });
+    });
+  </script>
+  <script>
     // Looping, centered photo carousel. Cards render as three
     // back-to-back copies of the same set (see loopedPhotoStrip above);
     // whenever the centered card drifts into the first or third copy,
@@ -1397,16 +1406,21 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
   /* PINK ON HOVER (2026-09-23, PM request): the numbers boxes aren't
      buttons, but they follow the same rule as every non-pink button
      on the site — solid pink with white text while hovered. */
-  .stat:hover {
+  .stat:hover,
+  .stat.is-tapped {
     background: var(--accent);
   }
   .stat:hover .stat-figure,
-  .stat:hover .stat-label {
+  .stat:hover .stat-label,
+  .stat.is-tapped .stat-figure,
+  .stat.is-tapped .stat-label {
     color: #fff;
   }
   .stat {
     transition: background 0.18s ease, color 0.18s ease;
-    background: var(--surface-brand);   /* pale teal box (duotone) */
+    /* BLACK AND WHITE AT REST (2026-12-15, PM request): white box, black
+       type. Springs to pink on hover or focus, as before. */
+    background: #ffffff;
     /* Grid items default to min-width:auto, which means a track can
        never shrink below its longest UNBREAKABLE word. The longest
        label here contains "SCHOLARSHIPS" and "SPONSORS", which forced
@@ -1429,8 +1443,8 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
     font-family: var(--font-heading);
     font-size: 2.1rem;
     font-weight: 400;
-    /* Deep teal on the pale-teal box (duotone, 2026-09-21): 9.3:1. */
-    color: var(--on-surface-brand);
+    /* Black on white at rest (2026-12-15): 19:1. */
+    color: #111111;
     line-height: 1;
     margin: 0;
   }
@@ -1439,12 +1453,46 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
     /* Pairs with min-width:0 on .stat above — see the note there. */
     overflow-wrap: break-word;
     font-size: 0.85rem;
-    /* Deep teal on the pale-teal box, full strength (duotone). */
-    color: var(--on-surface-brand);
+    /* Black on white at rest (2026-12-15). */
+    color: #111111;
     margin: 0.55rem 0 0;
     line-height: 1.35;
   }
  
+  /* ---- Numbers on phones: one centred column (2026-12-15, Option B) ----
+     Below 720px each box is full width with its figure centred above its
+     label, so figures no longer sit at different heights. Desktop (720px+)
+     keeps the four boxes in a row. */
+  @media (max-width: 719px) {
+    .stat-grid {
+      flex-direction: column;
+      align-items: center;
+    }
+    .stat-grid > .stat {
+      flex: 0 1 auto;
+      width: min(100%, 420px);
+      min-height: 0;
+      padding: 1.1rem 1rem;
+      justify-content: center;
+    }
+    .stat-label {
+      margin-top: 0.35rem;
+    }
+  }
+
+  /* ---- What's next cards: black and white at rest (2026-12-15) ----
+     The photos and the colour placeholders are greyscale until the visitor
+     hovers, taps or tabs onto a card, then they spring to full colour.
+     Selectors are deliberately more specific than the site-wide duotone
+     rules in global.css, so these win on this section only. */
+  .discovery-section .card-grid .card-photo {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.45s ease;
+  }
+  .discovery-section .card-grid .card:is(:hover, :focus-within) .card-photo {
+    filter: none;
+  }
+
   /* ---- Donation teaser ---- */
   .donate-lede {
     /* Matched to the hero intro paragraph's exact treatment (PM
