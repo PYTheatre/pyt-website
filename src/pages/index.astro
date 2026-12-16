@@ -632,9 +632,16 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
                  same approach as the impact figures above, so a fourth
                  value doesn't need a code change or a colour field in
                  the CMS. */
-              const pastels = ["var(--values-pink)", "var(--values-blue)", "var(--values-green)"];
+              // Text colour and wash, by position. Each wash is a paler shade
+              // of the NEXT value's colour, so the type always contrasts.
+              const palette = [
+                { text: "var(--values-pink)", wash: "var(--values-wash-green)" },
+                { text: "var(--values-green)", wash: "var(--values-wash-purple)" },
+                { text: "var(--values-purple)", wash: "var(--values-wash-pink)" },
+              ];
+              const c = palette[i % palette.length];
               return (
-                <li class="values-item" style={`color: ${pastels[i % pastels.length]}`}>{phrase}</li>
+                <li class="values-item" style={`color: ${c.text}; background: ${c.wash}`}>{phrase}</li>
               );
             })}
           </ul>
@@ -712,12 +719,16 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
      teal (--surface-brand): the blue falls to 3.05 there and merges
      visually into the teal behind it. */
   .values {
-    --values-pink: #a82169;
-    --values-blue: #2f7fa3;
-    --values-green: #4a8038;
-    /* Same token as every other panel on the site, so the Values band
-       and the panels elsewhere can never drift apart. */
-    background: var(--paper-warm);
+    /* Values band (2026-12-15): white background, warm rainbow type. Each
+       wash is a paler shade of a DIFFERENT value's colour, so it always
+       contrasts with the type sitting on it. */
+    --values-pink: #e8488f;
+    --values-green: #2f9e5e;
+    --values-purple: #7b4fc9;
+    --values-wash-pink: #fbd0e3;
+    --values-wash-green: #cdeedb;
+    --values-wash-purple: #e3d6f7;
+    background: #ffffff;
   }
 
   /* ---- Hero ---- */
@@ -1521,35 +1532,24 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
   }
 
   .values-item {
-    /* Baloo 2 is already loaded site-wide (see the font import in
-       global.css) and is the same playful face used in the hero, so
-       this needs no new font request.
-
-       NOTE ON THE SLANT: Baloo 2 ships no italic cut at all. `font-style:
-       italic` therefore produces a browser-SYNTHESISED oblique — the
-       upright letterforms sheared over — not a designed italic. That is
-       the intended look here (it's what the approved mockup shows), but
-       it's worth knowing it isn't a real italic if the rendering ever
-       looks slightly off in a particular browser. */
-    font-family: "Baloo 2", var(--font-heading), sans-serif;
-    font-style: italic;
-    font-weight: 700;
-    text-transform: uppercase;
-    /* Enlarged again 2026-08-22 (PM request) — was clamp(2.4rem, 8vw,
-       5rem), before that capped at 3.4rem. Scales with the viewport so
-       it shrinks on a phone instead of wrapping mid-phrase. The cap is
-       the number to watch: at 6.4rem the longest phrase ("BE PREPARED")
-       is comfortable inside the 1140px container, but a longer phrase
-       added in the CMS could wrap. Check any new phrase at ~1400px
-       viewport width before shipping it. */
-    font-size: clamp(2.8rem, 9.5vw, 6.4rem);
-    /* Baloo 2 reserves a lot of vertical space in its own metrics, so a
-       tight line-height keeps the three phrases as a close-set block
-       rather than a loose, drifting list. Tightened from 1.12 alongside
-       the size increase — leading that read as close-set at 5rem reads
-       as loose at 6.4rem. */
-    line-height: 1.05;
-    letter-spacing: 0.01em;
+    /* Unbounded ExtraBold (2026-12-15): a wide, modern, playful face in
+       sentence case, straight (no italic, no capitals). Loaded in the
+       Google Fonts import in global.css. The lines sit on a paler wash
+       of another value's colour. */
+    display: inline-block;
+    align-self: center;
+    padding: 0.12em 0.5em 0.16em;
+    border-radius: 14px;
+    font-family: "Unbounded", var(--font-heading), sans-serif;
+    font-style: normal;
+    font-weight: 800;
+    text-transform: none;
+    /* Sized so the longest phrase ("Responsibility") fits on a 390px
+       phone and sits well inside the 1140px container on desktop. Check
+       any longer phrase added in the CMS at 390px and 1400px. */
+    font-size: clamp(1.9rem, 6.2vw, 4.4rem);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
   }
 
   /* ---- Campaign graphic (2026-09-22) ---- */
