@@ -137,7 +137,7 @@
   "staff_section_heading": "PYT Staff",
   "eyebrow": "Our story",
   "ein": "77-0335126",
-  "casting_link_label": "https://pytnet.org/ways-to-support/",
+  "casting_link_label": "",
   "awards_link_tail": "our tradition to celebrate outstanding performers and cast members each season.",
   "artist_section_heading": "Guest Artists",
   "volunteer_section_heading": "Starring Volunteers",
@@ -146,6 +146,7 @@
   "awards_link_label": "PYT's Judy Robe, and Spirit Awards,",
   "awards_link_lead": "Read more about",
   "title": "About PYT",
+  "casting_link_tail": "https://pytnet.org/ways-to-support/",
   "staff_members": [
     {
       "name": "Karen Simpson",
