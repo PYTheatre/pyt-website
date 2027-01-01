@@ -43,12 +43,6 @@
   "discovery_heading": "What's next",
   "discovery_cards": [
     {
-      "title": "Winter Camp",
-      "image": "/uploads/winter-camp.png",
-      "url": "https://pytnet.org/programs/",
-      "subtitle": "Register"
-    },
-    {
       "title": "Winter Classes",
       "url": "https://pytnet.org/programs/",
       "image": "/uploads/unnamed.png",
