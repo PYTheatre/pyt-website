@@ -53,6 +53,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactForm from "../components/ContactForm.astro";
 import PageHeroImage from "../components/PageHeroImage.astro";
 import campaign from "../content/settings/donation-campaign.json";
+import { THERMO_TITLE_COLOURS, thermoTitleSegments } from "../lib/thermo";
 import donatePage from "../content/settings/donate-page.json";
 import corporate from "../content/settings/corporate-giving.json";
 import DonorRecognition from "../components/DonorRecognition.astro";
@@ -90,8 +91,10 @@ const THERMO_X1 = 795;
 const toX = (fraction: number) => THERMO_X0 + (THERMO_X1 - THERMO_X0) * fraction;
 const fillX = toX(fillPct / 100);
 const tickFractions = [0.25, 0.5, 0.75];
-const thermoTicks = tickFractions.map((f) => ({
-  label: `$${Math.round((goal * f) / 1000)}k`,
+const thermoTicks = tickFractions.map((f, i) => ({
+  // Typed in the CMS (Fundraising Statistics: amount under the bar 1-3).
+  // A blank box falls back to the amount at that point of the goal.
+  label: ((campaign as any)[`thermo_tick_${i + 1}`] || "").trim() || `$${Math.round((goal * f) / 1000)}k`,
   x: toX(f),
 }));
 const starPoints = Array.from({ length: 12 }, (_, i) => {
@@ -99,11 +102,11 @@ const starPoints = Array.from({ length: 12 }, (_, i) => {
   const a = (Math.PI / 6) * i - Math.PI / 2;
   return `${(900 + r * Math.cos(a)).toFixed(1)},${(111 + r * Math.sin(a)).toFixed(1)}`;
 }).join(" ");
-// Title, e.g. "200k for 2026!", from the Donation Campaign settings.
-const campaignYear = ((campaign as any).campaign_label || "").match(/\b(20\d\d)\b/)?.[1] || String(new Date().getFullYear());
+// Heading template, star word and Donate label are CMS-editable (2026-12-31).
 const goalShort = goal >= 1000 ? `${Math.round(goal / 1000)}k` : `$${goal}`;
-const titleColours = ["var(--thermo-c1)", "var(--thermo-c2)", "var(--thermo-c3)", "var(--thermo-c4)"];
-const goalChars = [...goalShort].map((ch, i) => ({ ch, colour: titleColours[i % titleColours.length] }));
+const thermoTemplate = (campaign as any).thermo_title;
+const thermoGoalWord = (campaign as any).thermo_goal_word || "GOAL";
+const thermoDonateLabel = (campaign as any).thermo_donate_label || "Donate";
 
 /*
   THE STAT SENTENCES UNDER THE BAR WERE REMOVED 2026-09-22 (PM request):
@@ -198,9 +201,12 @@ const showSponsor = sponsorItems.length > 0 || !!sponsorHeading || !!sponsorIntr
       <div class="campaign-progress">
         <div class="campaign-progress-main">
           <p class="thermo-title">
-            {goalChars.map((c) => <span style={`color: ${c.colour}`}>{c.ch}</span>)}
-            {" "}for {campaignYear}!
-          </p>
+            {thermoTitleSegments(thermoTemplate, goalShort).map((seg) =>
+            seg.isGoal
+              ? [...seg.text].map((ch, i) => <span style={`color: ${THERMO_TITLE_COLOURS[i % THERMO_TITLE_COLOURS.length]}`}>{ch}</span>)
+              : seg.text
+          )}
+            </p>
 
           <svg class="thermo" viewBox="0 0 1000 222" role="img"
                aria-label={`$${raised.toLocaleString()} raised of $${goal.toLocaleString()} goal, ${pct}% complete, from ${donorCount} donors`}>
@@ -219,7 +225,7 @@ const showSponsor = sponsorItems.length > 0 || !!sponsorHeading || !!sponsorIntr
               </g>
             ))}
             <polygon points={starPoints} fill="var(--thermo-star)" stroke="var(--thermo-fill)" stroke-width="10" stroke-linejoin="miter" />
-            <text x="900" y="124" text-anchor="middle" class="thermo-goal-text" aria-hidden="true">GOAL</text>
+            <text x="900" y="124" text-anchor="middle" class="thermo-goal-text" aria-hidden="true">{thermoGoalWord}</text>
           </svg>
 
           <div class="campaign-donate-wrap">
@@ -229,7 +235,7 @@ const showSponsor = sponsorItems.length > 0 || !!sponsorHeading || !!sponsorIntr
               target="_blank"
               rel="noopener"
             >
-              Donate
+              {thermoDonateLabel}
             </a>
           </div>
         </div>
