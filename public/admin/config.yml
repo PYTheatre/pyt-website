@@ -773,6 +773,12 @@ collections:
           - { name: "raised_amount", label: "Amount raised so far (whole dollars, no commas)", widget: "number", value_type: "int", min: 0, default: 76420 }
           - { name: "donor_count", label: "Number of donors", widget: "number", value_type: "int", min: 0, default: 142 }
           - { name: "campaign_label", label: "Campaign name shown on the home page", widget: "string", default: "2026 Annual Campaign" }
+          - { name: "thermo_title", label: "Graphic heading (big line above the thermometer)", widget: "string", default: "{goal}", hint: "Type the words. Put {goal} where the goal figure should go, e.g. {goal} for 2027! The figure fills in from the Goal amount above. Leave blank to show the figure alone." }
+          - { name: "thermo_goal_word", label: "Word in the gold star", widget: "string", default: "GOAL" }
+          - { name: "thermo_donate_label", label: "Donate button label under the graphic (Support page)", widget: "string", default: "Donate" }
+          - { name: "thermo_tick_1", label: "Amount under the bar — marker 1", widget: "string", required: false, default: "$63k", hint: "Type the words exactly as shown, e.g. $63k. Leave blank to use the amount at that point of the goal." }
+          - { name: "thermo_tick_2", label: "Amount under the bar — marker 2", widget: "string", required: false, default: "$125k", hint: "Type the words exactly as shown, e.g. $63k. Leave blank to use the amount at that point of the goal." }
+          - { name: "thermo_tick_3", label: "Amount under the bar — marker 3", widget: "string", required: false, default: "$188k", hint: "Type the words exactly as shown, e.g. $63k. Leave blank to use the amount at that point of the goal." }
           # The three sentences under the bar on the Support page. Write the
           # words; the FIGURES are placeholders filled in from the numbers
           # above, so they can never go out of date. Available placeholders:
