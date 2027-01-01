@@ -1,8 +1,14 @@
 {
-  "goal_amount": 250000,
-  "raised_amount": 0,
-  "donor_count": 0,
-  "campaign_label": "2027 Annual Campaign",
+  "goal_amount": 200000,
+  "raised_amount": 200000,
+  "donor_count": 189,
+  "campaign_label": "2026 Annual Campaign",
+  "thermo_title": "{goal}",
+  "thermo_goal_word": "GOAL",
+  "thermo_donate_label": "Donate",
+  "thermo_tick_1": "$63k",
+  "thermo_tick_2": "$125k",
+  "thermo_tick_3": "$188k",
   "stat_raised": "{raised} raised of this year's {goal} goal",
   "stat_donors": "{donors} donors",
   "stat_percent": "{percent} of goal"
