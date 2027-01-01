@@ -18,6 +18,7 @@ import Logo from "../components/Logo.astro";
 import PromoBanner from "../components/PromoBanner.astro";
 import home from "../content/settings/home-page.json";
 import campaign from "../content/settings/donation-campaign.json";
+import { THERMO_TITLE_COLOURS, thermoTitleSegments } from "../lib/thermo";
 
 // --- Section heading case (2026-08-19) ---
 // Every remaining homepage section heading is editable, with a
@@ -71,9 +72,10 @@ const THERMO_X1 = 795;
 const toX = (fraction: number) => THERMO_X0 + (THERMO_X1 - THERMO_X0) * fraction;
 const fillX = toX(fillPct / 100);
 const tickFractions = [0.25, 0.5, 0.75];
-const thermoTicks = tickFractions.map((f) => ({
-  // Abbreviated ($50k, not $50,000) so they fit under the bar on phones.
-  label: `$${Math.round((goal * f) / 1000)}k`,
+const thermoTicks = tickFractions.map((f, i) => ({
+  // Typed in the CMS (Graphic: amount under the bar 1-3). If a box is left
+  // blank, it falls back to the amount at that point of the goal.
+  label: ((campaign as any)[`thermo_tick_${i + 1}`] || "").trim() || `$${Math.round((goal * f) / 1000)}k`,
   x: toX(f),
 }));
 // No tick at 100%: the GOAL star marks that end.
@@ -92,10 +94,10 @@ const starPoints = Array.from({ length: 12 }, (_, i) => {
 // the campaign label ("2026 Annual Campaign"), or this year if the label
 // has none. The "200k" part is coloured letter by letter in the four
 // logo colours, like the reference picture.
-const campaignYear = (campaignLabel || "").match(/\b(20\d\d)\b/)?.[1] || String(new Date().getFullYear());
 const goalShort = goal >= 1000 ? `${Math.round(goal / 1000)}k` : `$${goal}`;
-const titleColours = ["var(--thermo-c1)", "var(--thermo-c2)", "var(--thermo-c3)", "var(--thermo-c4)"];
-const goalChars = [...goalShort].map((ch, i) => ({ ch, colour: titleColours[i % titleColours.length] }));
+// CMS-editable heading template and star word (2026-12-31). See src/lib/thermo.ts.
+const thermoTemplate = (campaign as any).thermo_title;
+const thermoGoalWord = (campaign as any).thermo_goal_word || "GOAL";
  
 // Donation-teaser heading. CMS-editable (home.donate_heading). BLANK
 // NOW MEANS NO HEADING (2026-09-23, PM request: "remove the title from
@@ -676,8 +678,11 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
            readers hear the actual figures ($ raised, goal, %, donors)
            even though they're no longer printed as a line of text. -->
       <p class="thermo-title">
-        {goalChars.map((c) => <span style={`color: ${c.colour}`}>{c.ch}</span>)}
-        {" "}for {campaignYear}!
+        {thermoTitleSegments(thermoTemplate, goalShort).map((seg) =>
+          seg.isGoal
+            ? [...seg.text].map((ch, i) => <span style={`color: ${THERMO_TITLE_COLOURS[i % THERMO_TITLE_COLOURS.length]}`}>{ch}</span>)
+            : seg.text
+        )}
       </p>
 
       <svg class="thermo" viewBox="0 0 1000 222" role="img"
@@ -702,7 +707,7 @@ const loopedPhotoStrip = photoStrip.length > 0 ? [...photoStrip, ...photoStrip, 
         ))}
         <!-- GOAL star -->
         <polygon points={starPoints} fill="var(--thermo-star)" stroke="var(--thermo-fill)" stroke-width="10" stroke-linejoin="miter" />
-        <text x="900" y="124" text-anchor="middle" class="thermo-goal-text" aria-hidden="true">GOAL</text>
+        <text x="900" y="124" text-anchor="middle" class="thermo-goal-text" aria-hidden="true">{thermoGoalWord}</text>
       </svg>
 
       <div class="donate-teaser-btn-wrap">
